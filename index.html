@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FPS 276</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f4f8;
+  color: #1b203e;
+}
+header {
+  background: #1b203e;
+  color: white;
+  padding: 30px 15px;
+  text-align: center;
+  border-bottom: 5px solid #e51d25;
+}
+.logo {
+  width: 110px;
+  border-radius: 50%;
+}
+h1 { margin: 12px 0; }
+main {
+  max-width: 500px;
+  margin: auto;
+  padding: 20px;
+}
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px #00000012;
+}
+input, button {
+  width: 100%;
+  padding: 15px;
+  margin: 8px 0;
+  border-radius: 9px;
+  font-size: 16px;
+}
+input {
+  border: 1px solid #ccd0d8;
+}
+button {
+  background: #1b203e;
+  color: white;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+.red { background: #e51d25; }
+.green { background: #18764f; }
+.gold { background: #8c651f; }
+.notice {
+  background: #fff3cd;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+}
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+<img class="logo" src="logo.png"
+alt="Logo FPS 276"
+onerror="this.hidden=true">
+<h1>FPS 276</h1>
+<strong>FRANCE PREMIERS SECOURS</strong>
+<p>Contrôle opérationnel et logistique</p>
+</header>
+
+<main>
+<p class="notice">
+Version de démonstration.
+Ne saisissez aucune donnée personnelle.
+</p>
+
+<section id="accueil" class="card">
+<h2>Bienvenue</h2>
+<p>Découvrez votre espace de travail.</p>
+<button class="red" onclick="ouvrir('operationnel')">
+Chef de poste / Chef d'équipe
+</button>
+<button class="green" onclick="ouvrir('logistique')">
+Logisticien
+</button>
+<button class="gold" onclick="ouvrir('admin')">
+Administrateur
+</button>
+</section>
+
+<section id="operationnel" class="card" hidden>
+<h2>Session opérationnelle</h2>
+<button onclick="module('Scanner un QR code')">Scanner un QR code</button>
+<button onclick="module('Nouvelle mission')">Nouvelle mission</button>
+<button onclick="module('Contrôle de départ')">Contrôle de départ</button>
+<button onclick="module('Contrôle de retour')">Contrôle de retour</button>
+<button onclick="module('Vérification des sacs')">Vérification des sacs</button>
+<button onclick="module('Vérification des véhicules')">Vérification des véhicules</button>
+<button onclick="module('Signalement et photos')">Signaler une anomalie</button>
+<button onclick="module('Historique PDF')">Mes rapports PDF</button>
+<button class="red" onclick="ouvrir('accueil')">Retour</button>
+</section>
+
+<section id="logistique" class="card" hidden>
+<h2>Session Logisticien</h2>
+<button onclick="module('Scanner un QR code')">Scanner un QR code</button>
+<button onclick="module('Contrôle des sacs')">Contrôler un sac</button>
+<button onclick="module('Réarmement')">Réarmer un sac</button>
+<button onclick="module('Contrôle des véhicules')">Contrôler un véhicule</button>
+<button onclick="module('Stock général')">Gestion du stock</button>
+<button onclick="module('Péremptions')">Dates de péremption</button>
+<button onclick="module('Anomalies')">Anomalies à traiter</button>
+<button onclick="module('Rapports logistiques')">Historique logistique</button>
+<button class="red" onclick="ouvrir('accueil')">Retour</button>
+</section>
+
+<section id="admin" class="card" hidden>
+<h2>Session Administrateur</h2>
+<button onclick="module('Tableau de bord')">Tableau de bord</button>
+<button onclick="module('Bénévoles')">Gestion des bénévoles</button>
+<button onclick="module('Habilitations')">Gestion des habilitations</button>
+<button onclick="module('Sacs')">Gestion des sacs</button>
+<button onclick="module('Véhicules')">Gestion des véhicules</button>
+<button onclick="module('Inventaires')">Créer les inventaires</button>
+<button onclick="module('QR codes')">Générer les QR codes</button>
+<button onclick="module('Rapports PDF')">Tous les rapports PDF</button>
+<button onclick="module('Destinataires')">Destinataires des mails</button>
+<button class="red" onclick="ouvrir('accueil')">Retour</button>
+</section>
+
+</main>
+
+<footer>
+France Premiers Secours 276<br>
+Version 0.1 - Démonstration
+</footer>
+
+<script>
+function ouvrir(id) {
+  document.querySelectorAll('main section')
+  .forEach(s => s.hidden = true);
+  document.getElementById(id).hidden = false;
+  window.scrollTo(0, 0);
+}
+function module(nom) {
+  alert(nom + " : fonctionnalité à connecter.");
+}
+</script>
+
+</body>
+</html>
